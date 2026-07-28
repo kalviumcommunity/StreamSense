@@ -9,6 +9,7 @@ const viewerSessionRoutes = require("./routes/viewerSessionRoutes");
 const engagementRoutes = require("./routes/engagementRoutes");
 const retentionRoutes = require("./routes/retentionRoutes");
 const recommendationRoutes = require("./routes/recommendationRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
@@ -29,5 +30,6 @@ app.use("/api/viewer-session", viewerSessionRoutes);
 app.use("/api/engagement", engagementRoutes);
 app.use("/api/retention", retentionRoutes);
 app.use("/api/recommendation", recommendationRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 module.exports = app;
