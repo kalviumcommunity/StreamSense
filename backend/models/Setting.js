@@ -1,11 +1,15 @@
 const mongoose = require("mongoose");
 
-const settingSchema = new mongoose.Schema(
-{
-    user_id: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
+const settingSchema = new mongoose.Schema({
+
+    companyName: {
+        type: String,
         required: true
+    },
+
+    defaultLanguage: {
+        type: String,
+        default: "English"
     },
 
     theme: {
@@ -14,26 +18,29 @@ const settingSchema = new mongoose.Schema(
         default: "Light"
     },
 
-    language: {
-        type: String,
-        default: "English"
-    },
-
-    notifications_enabled: {
+    notificationEmail: {
         type: Boolean,
         default: true
     },
 
-    timezone: {
-        type: String,
-        default: "Asia/Kolkata"
+    notificationSMS: {
+        type: Boolean,
+        default: false
+    },
+
+    autoRefresh: {
+        type: Number,
+        default: 30
+    },
+
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User"
     }
+
 },
 {
     timestamps: true
 });
 
-module.exports = mongoose.model(
-    "Setting",
-    settingSchema
-);
+module.exports = mongoose.model("Setting", settingSchema);
