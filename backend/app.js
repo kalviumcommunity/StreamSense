@@ -10,6 +10,7 @@ const engagementRoutes = require("./routes/engagementRoutes");
 const retentionRoutes = require("./routes/retentionRoutes");
 const recommendationRoutes = require("./routes/recommendationRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const reportRoutes=require("./routes/reportRoutes");
 
 const app = express();
 
@@ -31,5 +32,6 @@ app.use("/api/engagement", engagementRoutes);
 app.use("/api/retention", retentionRoutes);
 app.use("/api/recommendation", recommendationRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/reports",reportRoutes);
 
 module.exports = app;
