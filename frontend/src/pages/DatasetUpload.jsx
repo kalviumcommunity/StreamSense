@@ -48,21 +48,21 @@ const DatasetUpload = () => {
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="p-6 md:p-8 max-w-5xl mx-auto space-y-8 text-white min-h-screen"
+      className="mx-auto min-h-screen max-w-5xl space-y-8 p-6 text-slate-900 md:p-8"
     >
       <div>
-        <h1 className="text-3xl font-bold mb-2">Dataset Upload</h1>
-        <p className="text-slate-400">Upload your viewer engagement data for analysis</p>
+        <div className="section-label mb-3">Dataset intake</div>
+        <h1 className="page-title mb-2">Dataset Upload</h1>
+        <p className="page-subtitle">Upload your viewer engagement data for analysis</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
-          {/* Drag & Drop Zone */}
           <div 
-            className={`border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-300 ${
+            className={`rounded-2xl border-2 border-dashed p-12 text-center transition-all duration-300 ${
               isDragging 
-                ? 'border-blue-500 bg-blue-500/10' 
-                : 'border-white/20 bg-slate-800/30 hover:bg-slate-800/50'
+                ? 'border-[#4ea8ff] bg-cyan-400/10' 
+                : 'border-slate-200 bg-white/80 hover:bg-white'
             }`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
@@ -70,30 +70,29 @@ const DatasetUpload = () => {
             onClick={handleUploadClick}
           >
             <div className="flex flex-col items-center justify-center cursor-pointer">
-              <div className={`p-4 rounded-full mb-4 ${isDragging ? 'bg-blue-500/20' : 'bg-slate-700/50'}`}>
-                <UploadCloud className={`w-10 h-10 ${isDragging ? 'text-blue-400' : 'text-slate-400'}`} />
+              <div className={`mb-4 rounded-full p-4 ${isDragging ? 'bg-cyan-400/15' : 'bg-slate-100'}`}>
+                <UploadCloud className={`h-10 w-10 ${isDragging ? 'text-[#4ea8ff]' : 'text-slate-400'}`} />
               </div>
-              <h3 className="text-lg font-semibold mb-1">Drag & drop your files here</h3>
-              <p className="text-slate-400 text-sm mb-4">or click to browse</p>
-              <p className="text-xs text-slate-500">CSV, XLSX, JSON (Max 50MB)</p>
+              <h3 className="mb-1 text-lg font-semibold">Drag & drop your files here</h3>
+              <p className="mb-4 text-sm text-slate-500">or click to browse</p>
+              <p className="text-xs text-slate-400">CSV, XLSX, JSON (Max 50MB)</p>
             </div>
           </div>
 
           <button 
             onClick={handleUploadClick}
-            className="w-full py-3 px-4 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-medium rounded-xl transition-all shadow-lg shadow-blue-500/25"
+            className="w-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 px-4 py-3 font-medium text-white transition-all shadow-lg shadow-cyan-500/15 hover:from-cyan-300 hover:to-indigo-400"
           >
             Upload Files
           </button>
 
-          {/* Recent Uploads */}
-          <div className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden">
-            <div className="p-6 border-b border-white/10">
-              <h2 className="text-xl font-semibold">Recent Uploads</h2>
+          <div className="panel overflow-hidden">
+            <div className="border-b border-slate-200 p-6">
+              <h2 className="text-xl font-semibold text-slate-900">Recent Uploads</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm whitespace-nowrap">
-                <thead className="bg-slate-900/50 text-slate-400">
+                <thead className="bg-slate-50 text-slate-500">
                   <tr>
                     <th className="px-6 py-4 font-medium">File Name</th>
                     <th className="px-6 py-4 font-medium">Size</th>
@@ -102,14 +101,14 @@ const DatasetUpload = () => {
                     <th className="px-6 py-4 font-medium">Records</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-slate-100">
                   {recentUploads.map((file, idx) => (
-                    <tr key={idx} className="hover:bg-slate-800/50 transition-colors">
-                      <td className="px-6 py-4 font-medium text-slate-200">{file.name}</td>
-                      <td className="px-6 py-4 text-slate-400">{file.size}</td>
-                      <td className="px-6 py-4 text-slate-400">{file.date}</td>
+                    <tr key={idx} className="transition-colors hover:bg-slate-50">
+                      <td className="px-6 py-4 font-medium text-slate-900">{file.name}</td>
+                      <td className="px-6 py-4 text-slate-500">{file.size}</td>
+                      <td className="px-6 py-4 text-slate-500">{file.date}</td>
                       <td className="px-6 py-4">{getStatusBadge(file.status)}</td>
-                      <td className="px-6 py-4 text-slate-400">{file.records}</td>
+                      <td className="px-6 py-4 text-slate-500">{file.records}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -120,24 +119,24 @@ const DatasetUpload = () => {
 
         {/* Dataset Summary */}
         <div className="space-y-6">
-          <div className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-            <h2 className="text-xl font-semibold mb-6">Dataset Summary</h2>
+          <div className="panel p-6">
+            <h2 className="mb-6 text-xl font-semibold text-slate-900">Dataset Summary</h2>
             <div className="space-y-4">
-              <div className="flex justify-between items-center pb-4 border-b border-white/10">
-                <span className="text-slate-400">Total Records</span>
-                <span className="font-semibold">90,130</span>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <span className="text-slate-500">Total Records</span>
+                <span className="font-semibold text-slate-900">90,130</span>
               </div>
-              <div className="flex justify-between items-center pb-4 border-b border-white/10">
-                <span className="text-slate-400">Last Updated</span>
-                <span className="font-semibold">Jul 18, 2025</span>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <span className="text-slate-500">Last Updated</span>
+                <span className="font-semibold text-slate-900">Jul 18, 2025</span>
               </div>
-              <div className="flex justify-between items-center pb-4 border-b border-white/10">
-                <span className="text-slate-400">Data Sources</span>
-                <span className="font-semibold">3 files</span>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <span className="text-slate-500">Data Sources</span>
+                <span className="font-semibold text-slate-900">3 files</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-400">Data Quality</span>
-                <span className="font-semibold text-emerald-400">96.2%</span>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">Data Quality</span>
+                <span className="font-semibold text-emerald-600">96.2%</span>
               </div>
             </div>
           </div>

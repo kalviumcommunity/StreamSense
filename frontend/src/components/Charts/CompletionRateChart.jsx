@@ -4,7 +4,7 @@ import { RadialBarChart, RadialBar, Legend, Tooltip, ResponsiveContainer } from 
 const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-slate-800 border border-white/10 rounded-xl p-3 shadow-xl">
+      <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
         {payload.map((entry, index) => (
           <p key={index} className="text-sm font-medium" style={{ color: entry.payload.fill }}>
             {entry.payload.genre}: {entry.value}%
@@ -29,8 +29,8 @@ const CompletionRateChart = ({ data }) => {
     : 0;
 
   return (
-    <div className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 h-full flex flex-col relative">
-      <h3 className="text-lg font-semibold text-white mb-6">Completion Rates</h3>
+    <div className="panel relative flex h-full flex-col p-6">
+      <h3 className="mb-6 text-lg font-semibold text-slate-900">Completion Rates</h3>
       <div className="flex-1 min-h-[300px]">
         <ResponsiveContainer width="100%" height={300}>
           <RadialBarChart 
@@ -45,7 +45,7 @@ const CompletionRateChart = ({ data }) => {
           >
             <RadialBar
               minAngle={15}
-              background={{ fill: 'rgba(255,255,255,0.05)' }}
+              background={{ fill: 'rgba(148,163,184,0.16)' }}
               clockWise={true}
               dataKey="rate"
               cornerRadius={10}
@@ -61,9 +61,9 @@ const CompletionRateChart = ({ data }) => {
             />
           </RadialBarChart>
         </ResponsiveContainer>
-        <div className="absolute top-[60%] left-[50%] transform -translate-x-[60%] -translate-y-1/2 text-center pointer-events-none md:left-[45%]">
-           <p className="text-3xl font-bold text-white">{avgRate}%</p>
-           <p className="text-xs text-slate-400">Average</p>
+          <div className="pointer-events-none absolute left-[50%] top-[60%] -translate-x-[60%] -translate-y-1/2 text-center md:left-[45%]">
+            <p className="text-3xl font-bold text-slate-900">{avgRate}%</p>
+            <p className="text-xs text-slate-500">Average</p>
         </div>
       </div>
     </div>

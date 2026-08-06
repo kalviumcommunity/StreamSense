@@ -41,17 +41,20 @@ const Reports = () => {
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="p-6 md:p-8 max-w-7xl mx-auto space-y-8 text-white min-h-screen"
+      className="mx-auto min-h-screen max-w-7xl space-y-8 p-6 text-slate-900 md:p-8"
     >
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <h1 className="text-3xl font-bold">Reports & Analytics</h1>
+      <div className="panel-strong flex flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center">
+        <div>
+          <div className="section-label mb-3">Reports studio</div>
+          <h1 className="page-title">Reports & Analytics</h1>
+        </div>
         <div className="flex gap-3">
-          <button className="px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white text-sm font-medium rounded-lg transition-all shadow-lg shadow-blue-500/20 flex items-center">
-            <FileText className="w-4 h-4 mr-2" />
+          <button className="flex items-center rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 px-4 py-2 text-sm font-medium text-white transition-all shadow-lg shadow-cyan-500/15 hover:from-cyan-300 hover:to-indigo-400">
+            <FileText className="mr-2 h-4 w-4" />
             Generate Weekly Report
           </button>
-          <button className="px-4 py-2 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white text-sm font-medium rounded-lg transition-all shadow-lg shadow-purple-500/20 flex items-center">
-            <Calendar className="w-4 h-4 mr-2" />
+          <button className="flex items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-all shadow-[0_10px_28px_rgba(15,23,42,0.08)] hover:bg-slate-50">
+            <Calendar className="mr-2 h-4 w-4" />
             Generate Monthly Report
           </button>
         </div>
@@ -65,20 +68,20 @@ const Reports = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: idx * 0.1 }}
-              className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex flex-col sm:flex-row justify-between gap-6 hover:bg-slate-800/80 transition-colors"
+              className="panel flex flex-col justify-between gap-6 rounded-2xl p-6 transition-colors hover:bg-white/90 sm:flex-row"
             >
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <h3 className="text-lg font-semibold">{report.title}</h3>
+                  <h3 className="text-lg font-semibold text-slate-900">{report.title}</h3>
                   {getTypeBadge(report.type)}
                   {getStatusBadge(report.status)}
                 </div>
-                <p className="text-sm text-slate-400 mb-4 flex items-center">
-                  <Calendar className="w-3.5 h-3.5 mr-1" /> {report.date}
+                <p className="mb-4 flex items-center text-sm text-slate-500">
+                  <Calendar className="mr-1 h-3.5 w-3.5" /> {report.date}
                 </p>
                 <ul className="space-y-1">
                   {report.highlights.map((item, i) => (
-                    <li key={i} className="text-sm text-slate-300 flex items-center before:content-[''] before:w-1.5 before:h-1.5 before:bg-slate-500 before:rounded-full before:mr-2">
+                    <li key={i} className="flex items-center text-sm text-slate-600 before:mr-2 before:h-1.5 before:w-1.5 before:rounded-full before:bg-slate-400 before:content-['']">
                       {item}
                     </li>
                   ))}
@@ -88,25 +91,25 @@ const Reports = () => {
                 <button 
                   onClick={handleDownload}
                   disabled={report.status !== 'Ready'}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center justify-center transition-colors ${
+                  className={`flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                     report.status === 'Ready' 
-                      ? 'bg-slate-700 hover:bg-slate-600 text-white' 
-                      : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                        ? 'bg-slate-900 text-white hover:bg-slate-800' 
+                        : 'cursor-not-allowed bg-slate-100 text-slate-400'
                   }`}
                 >
-                  <FileDown className="w-4 h-4 mr-2" />
+                    <FileDown className="mr-2 h-4 w-4" />
                   PDF
                 </button>
                 <button 
                   onClick={handleDownload}
                   disabled={report.status !== 'Ready'}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center justify-center transition-colors ${
+                  className={`flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                     report.status === 'Ready' 
-                      ? 'bg-slate-700 hover:bg-slate-600 text-white' 
-                      : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                        ? 'bg-slate-900 text-white hover:bg-slate-800' 
+                        : 'cursor-not-allowed bg-slate-100 text-slate-400'
                   }`}
                 >
-                  <Sheet className="w-4 h-4 mr-2" />
+                    <Sheet className="mr-2 h-4 w-4" />
                   CSV
                 </button>
               </div>
@@ -115,25 +118,25 @@ const Reports = () => {
         </div>
 
         <div className="space-y-6">
-          <div className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-            <h2 className="text-xl font-semibold mb-6 flex items-center">
-              <TrendingUp className="w-5 h-5 mr-2 text-blue-400" />
+          <div className="panel p-6">
+            <h2 className="mb-6 flex items-center text-xl font-semibold text-slate-900">
+              <TrendingUp className="mr-2 h-5 w-5 text-[#4ea8ff]" />
               Report Analytics
             </h2>
             <div className="h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData}>
-                  <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
+                  <XAxis dataKey="month" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                   <Tooltip 
-                    cursor={{ fill: '#334155', opacity: 0.4 }}
-                    contentStyle={{ backgroundColor: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
+                    cursor={{ fill: '#4ea8ff', opacity: 0.08 }}
+                    contentStyle={{ backgroundColor: '#ffffff', border: '1px solid rgba(148,163,184,0.2)', borderRadius: '8px' }}
                   />
-                  <Bar dataKey="reports" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="reports" fill="#4ea8ff" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <p className="text-sm text-slate-400 mt-4 text-center">Reports generated over last 6 months</p>
+            <p className="mt-4 text-center text-sm text-slate-500">Reports generated over last 6 months</p>
           </div>
         </div>
       </div>

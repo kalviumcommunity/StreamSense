@@ -56,13 +56,15 @@ const Analytics = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
+      className="space-y-6"
     >
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Content Performance Analysis</h1>
-        <p className="text-slate-400">Deep dive into your library's performance metrics and analytics.</p>
+      <div className="panel-strong p-6 md:p-8">
+        <div className="section-label mb-3">Analytics room</div>
+        <h1 className="page-title mb-2">Content performance analysis</h1>
+        <p className="page-subtitle">Deep dive into your library's performance metrics and analytics.</p>
       </div>
 
-      <div className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 mb-8 shadow-xl">
+      <div className="panel p-6">
         <div className="mb-6">
           <SearchBar value={searchQuery} onChange={setSearchQuery} placeholder="Search titles..." />
         </div>
@@ -71,26 +73,26 @@ const Analytics = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
-        <div className="bg-slate-800/80 border border-white/5 rounded-xl p-4 text-center shadow-lg">
-          <p className="text-sm text-slate-400 mb-1">Total Titles</p>
-          <p className="text-2xl font-bold text-white">{totalTitles}</p>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+        <div className="panel rounded-2xl p-4 text-center">
+          <p className="mb-1 text-sm text-slate-500">Total Titles</p>
+          <p className="text-2xl font-bold text-slate-900">{totalTitles}</p>
         </div>
-        <div className="bg-slate-800/80 border border-white/5 rounded-xl p-4 text-center shadow-lg">
-          <p className="text-sm text-slate-400 mb-1">Avg Engagement</p>
-          <p className="text-2xl font-bold text-blue-400">{avgEngagement}</p>
+        <div className="panel rounded-2xl p-4 text-center">
+          <p className="mb-1 text-sm text-slate-500">Avg Engagement</p>
+          <p className="text-2xl font-bold text-[#4ea8ff]">{avgEngagement}</p>
         </div>
-        <div className="bg-slate-800/80 border border-emerald-500/20 rounded-xl p-4 text-center shadow-lg">
-          <p className="text-sm text-slate-400 mb-1">Renew</p>
-          <p className="text-2xl font-bold text-emerald-400">{renewCount}</p>
+        <div className="panel rounded-2xl p-4 text-center">
+          <p className="mb-1 text-sm text-slate-500">Renew</p>
+          <p className="text-2xl font-bold text-emerald-600">{renewCount}</p>
         </div>
-        <div className="bg-slate-800/80 border border-amber-500/20 rounded-xl p-4 text-center shadow-lg">
-          <p className="text-sm text-slate-400 mb-1">Monitor</p>
-          <p className="text-2xl font-bold text-amber-400">{monitorCount}</p>
+        <div className="panel rounded-2xl p-4 text-center">
+          <p className="mb-1 text-sm text-slate-500">Monitor</p>
+          <p className="text-2xl font-bold text-amber-600">{monitorCount}</p>
         </div>
-        <div className="bg-slate-800/80 border border-rose-500/20 rounded-xl p-4 text-center shadow-lg">
-          <p className="text-sm text-slate-400 mb-1">Remove</p>
-          <p className="text-2xl font-bold text-rose-400">{removeCount}</p>
+        <div className="panel rounded-2xl p-4 text-center">
+          <p className="mb-1 text-sm text-slate-500">Remove</p>
+          <p className="text-2xl font-bold text-rose-600">{removeCount}</p>
         </div>
       </div>
 

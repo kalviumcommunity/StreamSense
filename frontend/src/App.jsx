@@ -12,8 +12,8 @@ const Reports = lazy(() => import('./pages/Reports'));
 const Settings = lazy(() => import('./pages/Settings'));
 
 const LoadingSpinner = () => (
-  <div className="flex h-screen w-full items-center justify-center bg-slate-950 p-8">
-    <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-700 border-t-blue-500"></div>
+  <div className="flex h-screen w-full items-center justify-center bg-[#eef5ff] p-8">
+    <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-[#4ea8ff]"></div>
   </div>
 );
 

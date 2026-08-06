@@ -39,66 +39,67 @@ const Recommendations = () => {
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="p-6 md:p-8 max-w-7xl mx-auto space-y-8 text-white min-h-screen"
+      className="mx-auto min-h-screen max-w-7xl space-y-8 p-6 text-slate-900 md:p-8"
     >
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <h1 className="text-3xl font-bold">Recommendation Center</h1>
+      <div className="panel-strong flex flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center">
+        <div>
+          <div className="section-label mb-3">Recommendation board</div>
+          <h1 className="page-title">Recommendation Center</h1>
+        </div>
         
-        <div className="flex items-center gap-2 bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-lg px-4 py-2">
-          <Filter className="w-4 h-4 text-slate-400" />
+        <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 backdrop-blur-xl">
+          <Filter className="h-4 w-4 text-slate-400" />
           <select 
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="bg-transparent border-none outline-none text-sm text-slate-200 cursor-pointer"
+            className="cursor-pointer border-none bg-transparent text-sm text-slate-700 outline-none"
           >
-            <option value="Engagement Score" className="bg-slate-800">Sort by Engagement</option>
-            <option value="Title" className="bg-slate-800">Sort by Title</option>
-            <option value="Rating" className="bg-slate-800">Sort by Rating</option>
+            <option value="Engagement Score" className="bg-white">Sort by Engagement</option>
+            <option value="Title" className="bg-white">Sort by Title</option>
+            <option value="Rating" className="bg-white">Sort by Rating</option>
           </select>
         </div>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-xl p-6 flex items-center justify-between">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="panel flex items-center justify-between p-6">
           <div>
-            <p className="text-slate-400 text-sm mb-1">Renew</p>
-            <p className="text-3xl font-bold text-emerald-400">{counts.Renew}</p>
+            <p className="mb-1 text-sm text-slate-500">Renew</p>
+            <p className="text-3xl font-bold text-emerald-600">{counts.Renew}</p>
           </div>
-          <div className="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400">
-            <Award className="w-6 h-6" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+            <Award className="h-6 w-6" />
           </div>
         </div>
         
-        <div className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-xl p-6 flex items-center justify-between">
+        <div className="panel flex items-center justify-between p-6">
           <div>
-            <p className="text-slate-400 text-sm mb-1">Monitor</p>
-            <p className="text-3xl font-bold text-amber-400">{counts.Monitor}</p>
+            <p className="mb-1 text-sm text-slate-500">Monitor</p>
+            <p className="text-3xl font-bold text-amber-600">{counts.Monitor}</p>
           </div>
-          <div className="w-12 h-12 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-400">
-            <AlertTriangle className="w-6 h-6" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/10 text-amber-600">
+            <AlertTriangle className="h-6 w-6" />
           </div>
         </div>
         
-        <div className="bg-slate-800/50 backdrop-blur-xl border border-white/10 rounded-xl p-6 flex items-center justify-between">
+        <div className="panel flex items-center justify-between p-6">
           <div>
-            <p className="text-slate-400 text-sm mb-1">Remove</p>
-            <p className="text-3xl font-bold text-rose-400">{counts.Remove}</p>
+            <p className="mb-1 text-sm text-slate-500">Remove</p>
+            <p className="text-3xl font-bold text-rose-600">{counts.Remove}</p>
           </div>
-          <div className="w-12 h-12 bg-rose-500/20 rounded-full flex items-center justify-center text-rose-400">
-            <XCircle className="w-6 h-6" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/10 text-rose-600">
+            <XCircle className="h-6 w-6" />
           </div>
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-6 border-b border-white/10 pb-1 overflow-x-auto no-scrollbar">
+      <div className="flex gap-6 overflow-x-auto border-b border-slate-200 pb-1 no-scrollbar">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`relative pb-3 px-1 text-sm font-medium transition-colors whitespace-nowrap ${
-              activeTab === tab.id ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+              activeTab === tab.id ? 'text-slate-900' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
             {tab.label}
@@ -112,7 +113,6 @@ const Recommendations = () => {
         ))}
       </div>
 
-      {/* Content Grid */}
       <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <AnimatePresence mode='popLayout'>
           {filteredData.map((item, idx) => (
@@ -130,7 +130,7 @@ const Recommendations = () => {
         </AnimatePresence>
         
         {filteredData.length === 0 && (
-          <div className="col-span-full py-12 text-center text-slate-400">
+          <div className="col-span-full py-12 text-center text-slate-500">
             No content found in this category.
           </div>
         )}

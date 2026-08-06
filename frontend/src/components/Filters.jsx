@@ -10,7 +10,7 @@ export default function Filters({ onFilterChange }) {
     onFilterChange({ genre, type, tier, recommendation });
   }, [genre, type, tier, recommendation, onFilterChange]);
 
-  const selectClasses = "bg-slate-800/80 border border-white/10 text-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all appearance-none cursor-pointer pr-10 hover:bg-slate-700/80";
+  const selectClasses = "bg-white/90 border border-slate-200 text-slate-800 rounded-2xl px-4 py-2 text-sm focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15 transition-all appearance-none cursor-pointer pr-10 hover:bg-white";
   
   const selectWrapper = "relative flex-1 min-w-[140px] max-w-[200px]";
 
@@ -23,7 +23,7 @@ export default function Filters({ onFilterChange }) {
   );
 
   return (
-    <div className="flex flex-wrap gap-4 items-center w-full">
+    <div className="flex w-full flex-wrap items-center gap-4">
       <div className={selectWrapper}>
         <select className={`w-full ${selectClasses}`} value={genre} onChange={e => setGenre(e.target.value)}>
           <option value="All">All Genres</option>

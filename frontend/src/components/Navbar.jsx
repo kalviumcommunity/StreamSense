@@ -1,74 +1,80 @@
 import { useLocation } from 'react-router-dom';
-import { Search, Bell, ChevronDown } from 'lucide-react';
+import { Search, Bell, ChevronDown, Filter, Sparkles, MonitorPlay } from 'lucide-react';
 import { useState } from 'react';
 
 const pageTitles = {
   '/dashboard': 'Executive Dashboard',
-  '/analytics': 'Content Analytics',
-  '/recommendations': 'Recommendation Center',
-  '/dataset-upload': 'Dataset Upload',
-  '/reports': 'Reports',
-  '/settings': 'Settings',
+  '/analytics': 'Library Signal Room',
+  '/recommendations': 'Decision Board',
+  '/dataset-upload': 'Dataset Intake',
+  '/reports': 'Reporting Studio',
+  '/settings': 'Control Room',
 };
 
 export default function Navbar() {
   const location = useLocation();
-  const [searchQuery, setSearchQuery] = useState('');
   const [showUserMenu, setShowUserMenu] = useState(false);
 
-  // Derive page title from current path
   const pathBase = '/' + location.pathname.split('/')[1];
   const pageTitle = pageTitles[pathBase] || 'StreamSense';
 
   return (
-    <header className="h-16 border-b border-white/5 bg-slate-950/50 backdrop-blur-xl flex items-center justify-between px-6 shrink-0 z-40">
-      {/* Page Title */}
-      <h1 className="text-xl font-semibold text-slate-100">{pageTitle}</h1>
+    <header className="sticky top-0 z-40 flex h-20 shrink-0 items-center justify-between border-b border-white/10 bg-slate-950/70 px-4 backdrop-blur-2xl md:px-6">
+      <div className="flex items-center gap-4">
+        <div>
+          <p className="section-label hidden md:block">StreamSense</p>
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 md:text-xl">{pageTitle}</h1>
+        </div>
+        <div className="hidden items-center gap-2 rounded-full border border-cyan-400/15 bg-cyan-400/10 px-3 py-2 lg:flex">
+            <MonitorPlay className="h-4 w-4 text-[#4ea8ff]" />
+          <span className="text-sm text-slate-300">Live board, synced 2 min ago</span>
+        </div>
+      </div>
 
-      {/* Search Bar */}
-      <div className="hidden md:flex items-center bg-slate-800/50 border border-white/10 rounded-xl px-4 py-2 w-80 focus-within:border-blue-500/50 transition-colors">
-        <Search className="w-4 h-4 text-slate-500 mr-3 shrink-0" />
+      <div className="hidden h-12 items-center rounded-full border border-white/10 bg-slate-900/70 px-4 md:flex md:w-[360px] lg:w-[420px] focus-within:border-cyan-400/30">
+          <Search className="mr-3 h-4 w-4 shrink-0 text-slate-400" />
         <input
           type="text"
-          placeholder="Search content, reports..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="bg-transparent text-sm text-slate-200 placeholder-slate-500 outline-none w-full"
+          placeholder="Search titles, reports, viewers..."
+            className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
         />
       </div>
 
-      {/* Right Actions */}
-      <div className="flex items-center gap-4">
-        {/* Notification Bell */}
-        <button className="relative p-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-colors">
-          <Bell className="w-5 h-5" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-500 rounded-full ring-2 ring-slate-950" />
+      <div className="flex items-center gap-2 md:gap-3">
+        <button className="pill hidden lg:inline-flex">
+            <Filter className="h-4 w-4 text-slate-500" />
+          Filters
+        </button>
+        <button className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-slate-900/70 text-slate-300 transition-colors hover:bg-slate-800 hover:text-white">
+          <Bell className="h-5 w-5" />
+            <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#4ea8ff] ring-2 ring-white" />
         </button>
 
-        {/* User Avatar */}
         <div className="relative">
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-white/5 transition-colors"
+            className="flex items-center gap-3 rounded-full border border-white/10 bg-slate-900/70 px-2 py-1.5 transition-colors hover:bg-slate-800"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-xs font-bold text-white">
-              JD
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-cyan-400/20 bg-gradient-to-br from-cyan-400 to-indigo-500 text-xs font-bold text-white">
+              BN
             </div>
-            <span className="hidden lg:block text-sm text-slate-300 font-medium">John Doe</span>
-            <ChevronDown className="w-4 h-4 text-slate-500 hidden lg:block" />
+            <div className="hidden text-left lg:block">
+                <p className="text-sm font-medium text-slate-900">Bogdan Nikitin</p>
+              <p className="text-[11px] text-slate-500">@Nixio</p>
+            </div>
+              <ChevronDown className="hidden h-4 w-4 text-slate-400 lg:block" />
           </button>
 
-          {/* Dropdown Menu */}
           {showUserMenu && (
-            <div className="absolute right-0 top-12 w-48 bg-slate-800 border border-white/10 rounded-xl shadow-2xl py-2 z-50">
-              <a href="/settings" className="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">
+              <div className="absolute right-0 top-14 z-50 w-52 rounded-2xl border border-white/80 bg-white/95 p-2 shadow-[0_30px_80px_rgba(15,23,42,0.12)] backdrop-blur-2xl">
+                <a href="/settings" className="block rounded-xl px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950">
                 Profile
               </a>
-              <a href="/settings" className="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">
+                <a href="/settings" className="block rounded-xl px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950">
                 Settings
               </a>
-              <hr className="border-white/10 my-1" />
-              <a href="/login" className="block px-4 py-2 text-sm text-rose-400 hover:bg-white/5 transition-colors">
+                <div className="my-1 border-t border-slate-200" />
+                <a href="/login" className="block rounded-xl px-4 py-2 text-sm text-[#4ea8ff] transition-colors hover:bg-slate-50">
                 Sign Out
               </a>
             </div>
